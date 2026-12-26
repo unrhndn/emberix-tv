@@ -1,7 +1,7 @@
 Apps/
 pc.json
 .pair*
-.checks
+.checks*
 *.apk
 *.p12
 *.jks

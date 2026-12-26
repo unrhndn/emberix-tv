@@ -7,7 +7,8 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
-import android.widget.Toast;
+import android.widget.*;
+import android.graphics.drawable.GradientDrawable;
 import android.util.Log;
 import java.io.*;
 import java.net.*;
@@ -29,8 +30,36 @@ public class Main extends Activity {
  {"Смотрим|com.vgtrk.smotrim","СТС|com.ctcmediagroup.ctc","Звук|com.zvuk.tvandroid","Spotify|com.spotify.tv.android","YouTube Music|com.google.android.youtube.tvmusic"},
  {"VLC|org.videolan.vlc","Kodi|org.xbmc.kodi","Jellyfin|org.jellyfin.androidtv","Plex|com.plexapp.android","MX Player|com.mxtech.videoplayer.ad"},
  {"Stremio|com.stremio.one","Castify|com.castify.tv","TED TV|com.ted.android.tv","Aerial Views|com.neilturner.aerialviews"},
- {"Яндекс Браузер|com.yandex.browser.tv","TV Bro|com.phlox.tvwebbrowser","X-plore|com.lonelycatgames.Xplore","Send Files to TV|com.yablio.sendfilestotv"}};
- static final String[] HEAD={"Мировое кино","Кино и сериалы","Онлайн-кинотеатры","Кино и эфир","Телеканалы","Спорт и стримы","Шоу и музыка","Плееры и медиатеки","Видео и трансляции","Инструменты"};
+ {"Яндекс Браузер|com.yandex.browser.tv","TV Bro|com.phlox.tvwebbrowser","X-plore|com.lonelycatgames.Xplore","Send Files to TV|com.yablio.sendfilestotv"},
+ {"YouTube · Android|com.google.android.youtube", "YouTube Kids|com.google.android.apps.youtube.kids", "YouTube Music · Android|com.google.android.apps.youtube.music", "YouTube TV|com.google.android.apps.youtube.unplugged", "Dailymotion Social Video App|com.dailymotion.dailymotion"},
+ {"Vimeo|com.vimeo.android.videoapp", "Google TV|com.google.android.videos", "Google TV Home|com.google.android.apps.tv.launcherx", "Netflix · Android|com.netflix.mediaclient", "Prime Video · Android|com.amazon.avod.thirdpartyclient"},
+ {"Spotify · Android|com.spotify.music", "SoundCloud|com.soundcloud.android", "Deezer|deezer.android.app", "Apple Music|com.apple.android.music", "Amazon Music|com.amazon.mp3"},
+ {"Shazam|com.shazam.android", "Bandcamp|com.bandcamp.android", "TIDAL Music|com.aspiro.tidal", "TuneIn Radio|tunein.player", "Radio FM|com.radio.fmradio"},
+ {"Pandora|com.pandora.android", "Audible|com.audible.application", "AntennaPod|de.danoeh.antennapod"},
+ {"Jellyfin · Android|org.jellyfin.mobile", "BubbleUPnP for DLNA/Chromecast|com.bubblesoft.android.bubbleupnp", "NOVA Video Player|org.courville.nova", "KMPlayer|com.kmplayer", "Google Home|com.google.android.apps.chromecast.app"},
+ {"foobar2000|com.foobar2000.foobar2000", "Poweramp Music Player|com.maxmpz.audioplayer"},
+ {"Google Chrome|com.android.chrome", "Firefox Fast & Private Browser|org.mozilla.firefox", "Firefox Focus|org.mozilla.focus", "Microsoft Edge|com.microsoft.emmx", "Opera|com.opera.browser"},
+ {"Opera Mini|com.opera.mini.native", "Brave Private Web Browser|com.brave.browser", "DuckDuckGo|com.duckduckgo.mobile.android", "Yandex Browser with Alice AI|com.yandex.browser", "Samsung Browser|com.sec.android.app.sbrowser"},
+ {"Files by Google|com.google.android.apps.nbu.files", "Google Drive|com.google.android.apps.docs", "Dropbox|com.dropbox.android", "Microsoft OneDrive|com.microsoft.skydrive", "Total Commander|com.ghisler.android.TotalCommander"},
+ {"RAR|com.rarlab.rar", "ZArchiver|ru.zdevs.zarchiver", "Solid Explorer File Manager|pl.solidexplorer2", "File Manager|com.alphainventor.filemanager", "Nextcloud|com.nextcloud.client"},
+ {"Microsoft SwiftKey AI Keyboard|com.touchtype.swiftkey"},
+ {"Telegram|org.telegram.messenger", "WhatsApp|com.whatsapp", "Signal Private Messenger|org.thoughtcrime.securesms", "Discord|com.discord", "Rakuten Viber Messenger|com.viber.voip"},
+ {"Gmail|com.google.android.gm", "Google Meet|com.google.android.apps.tachyon", "Zoom Workplace|us.zoom.videomeetings", "Microsoft Teams|com.microsoft.teams", "Microsoft Outlook|com.microsoft.office.outlook"},
+ {"VK|com.vkontakte.android"},
+ {"Wikipedia|org.wikipedia", "Duolingo|com.duolingo", "Amazon Kindle|com.amazon.kindle", "Khan Academy|org.khanacademy.android", "Google Translate|com.google.android.apps.translate"},
+ {"Acrobat Reader|com.adobe.reader", "ReadEra|org.readera", "Google Classroom|com.google.android.apps.classroom"},
+ {"Google Maps|com.google.android.apps.maps", "Google Earth|com.google.earth", "Yandex Maps and Navigator|ru.yandex.yandexmaps", "Yandex Navigator|ru.yandex.yandexnavi", "2GIS|ru.dublgis.dgismobile"},
+ {"OsmAnd|net.osmand", "Waze Navigation & Live Traffic|com.waze", "MAPS.ME|com.mapswithme.maps.pro", "Organic Maps・Offline Map & GPS|app.organicmaps"},
+ {"Google Photos|com.google.android.apps.photos", "Snapseed|com.niksoftware.snapseed", "Canva|com.canva.editor", "Lightroom Photo Editor & Video|com.adobe.lrmobile", "Krita|org.krita"},
+ {"Picsart AI Photo Editor|com.picsart.studio", "YouTube Studio|com.google.android.apps.youtube.creator", "Photoshop Express Photo Editor|com.adobe.psmobile"},
+ {"Google Keep|com.google.android.keep", "Google Calendar|com.google.android.calendar", "Google Docs|com.google.android.apps.docs.editors.docs", "Google Sheets|com.google.android.apps.docs.editors.sheets", "Google Slides|com.google.android.apps.docs.editors.slides"},
+ {"Microsoft Word|com.microsoft.office.word", "Microsoft Excel|com.microsoft.office.excel", "Microsoft PowerPoint|com.microsoft.office.powerpoint", "Microsoft OneNote|com.microsoft.office.onenote", "Notion|notion.id"},
+ {"Obsidian|md.obsidian"},
+ {"Calculator|com.google.android.calculator", "Clock|com.google.android.deskclock", "Gboard|com.google.android.inputmethod.latin", "Voice Access|com.google.android.apps.accessibility.voiceaccess", "Android Accessibility Suite|com.google.android.marvin.talkback"},
+ {"AIDA64|com.finalwire.aida64", "CPU-Z|com.cpuid.cpu_z", "Google Authenticator|com.google.android.apps.authenticator2"},
+ {"Minecraft|com.mojang.minecraftpe", "Roblox|com.roblox.client", "Candy Crush Saga|com.king.candycrushsaga", "Temple Run 2|com.imangi.templerun2", "Subway Surfers|com.kiloo.subwaysurf"},
+ {"Chess|com.chess"}};
+ static final String[] HEAD={"Мировое кино","Кино и сериалы","Онлайн-кинотеатры","Кино и эфир","Телеканалы","Спорт и стримы","Шоу и музыка","Плееры и медиатеки","Видео и трансляции","Инструменты","Видео и эфир","Видео и эфир","Музыка и радио","Музыка и радио","Музыка и радио","Плееры и медиасерверы","Плееры и медиасерверы","Браузеры","Браузеры","Файлы и облако","Файлы и облако","Файлы и облако","Связь","Связь","Связь","Книги и обучение","Книги и обучение","Карты и поездки","Карты и поездки","Фото и творчество","Фото и творчество","Работа и заметки","Работа и заметки","Работа и заметки","Система","Система","Игры","Игры"};
  PackageManager pm;
  Screen screen;
  int tab=0,row=0,col=0,homeCol,request;
@@ -77,7 +106,10 @@ public class Main extends Activity {
   }
   rebuild();
   if(b!=null){homeCol=Math.min(home.length-1,Math.max(0,b.getInt("home")));col=homeCol;scroll();}
-  screen=new Screen();setContentView(screen);
+  screen=new Screen();
+  boolean tv=pm.hasSystemFeature("android.software.leanback")||pm.hasSystemFeature("android.hardware.type.television");
+  if(tv){setContentView(screen);}
+  else{touch=new Directory();setContentView(touch.root);touch.render();if(!token.isEmpty())reload();}
  }
  protected void onSaveInstanceState(Bundle b){b.putInt("home",homeCol);super.onSaveInstanceState(b);}
  void pair(Intent i){
@@ -85,10 +117,10 @@ public class Main extends Activity {
   token=s.getString("pair","");
   String t=i.getStringExtra("pair");
   if(token.isEmpty()&&t!=null&&t.matches("[0-9a-f]{64}")){
-   new AlertDialog.Builder(this).setTitle("Подключить каталог с ПК?").setMessage("Подтвердите только если вы сами запустили Start.cmd на своём компьютере.").setNegativeButton("Отмена",null).setPositiveButton("Подключить",(d,w)->{token=t;s.edit().putString("pair",t).apply();if(tab==1)reload();}).show();
+   new AlertDialog.Builder(this).setTitle("Подключить каталог с ПК?").setMessage("Подтвердите только если вы сами запустили Start.cmd на своём компьютере.").setNegativeButton("Отмена",null).setPositiveButton("Подключить",(d,w)->{token=t;s.edit().putString("pair",t).apply();if(tab==1||touch!=null)reload();}).show();
   }
  }
- protected void onNewIntent(Intent i){super.onNewIntent(i);pair(i);if(tab==1)reload();}
+ protected void onNewIntent(Intent i){super.onNewIntent(i);pair(i);if(tab==1||touch!=null)reload();}
  protected void onResume(){
   super.onResume();
   if(resumed){
@@ -98,7 +130,7 @@ public class Main extends Activity {
    for(Item i:local)i.refresh();
    rebuild();
   }
-  resumed=true;screen.invalidate();
+  resumed=true;redraw();
  }
  protected void onDestroy(){cancel=true;request++;if(screen!=null){if(screen.delayed!=null)screen.removeCallbacks(screen.delayed);screen.decoder.shutdown();}if(progress!=null)progress.dismiss();super.onDestroy();}
  void say(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
@@ -111,7 +143,123 @@ public class Main extends Activity {
  }
  void market(Item i){
   try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("market://details?id="+i.id)).setPackage("com.android.vending"));}
-  catch(Exception e){say("Google Play недоступен на этом телевизоре");}
+  catch(Exception e){web("https://play.google.com/store/apps/details?id="+Uri.encode(i.id));}
+ }
+ Directory touch;
+ void redraw(){if(touch==null){if(screen!=null)screen.invalidate();}else touch.render();}
+ void web(String url){
+  Intent open=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
+  if(url.contains("youtube.com")){
+   Intent browser=new Intent(Intent.ACTION_VIEW,Uri.parse("https://example.org"));
+   for(ResolveInfo r:pm.queryIntentActivities(browser,0)){
+    if(!r.activityInfo.packageName.contains("youtube")){
+     open.setPackage(r.activityInfo.packageName);break;
+    }
+   }
+  }
+  try{startActivity(open);}catch(Exception e){say("Нужен браузер для открытия ссылки");}
+ }
+ void choose(Item i){
+  if(i.data!=null){options(i);return;}
+  if(!i.id.equals(IDS[0])&&!i.id.equals("com.google.android.youtube")){
+   if(i.installed!=null)launch(i);else market(i);
+   return;
+  }
+  ArrayList<String> actions=new ArrayList<>();
+  if(i.installed!=null)actions.add("Открыть приложение");
+  actions.add("Google Play");actions.add("Открыть сайт YouTube");
+  new AlertDialog.Builder(this).setTitle(i.title).setItems(actions.toArray(new String[0]),(dlg,n)->{
+   String a=actions.get(n);
+   if(a.equals("Google Play"))market(i);
+   else if(a.equals("Открыть сайт YouTube"))web("https://m.youtube.com/");
+   else launch(i);
+  }).show();
+ }
+ static final int TV_GROUPS=10;
+ class Directory extends BaseAdapter {
+  final LinearLayout root=new LinearLayout(Main.this);
+  final EditText search=new EditText(Main.this);
+  final TextView info=new TextView(Main.this);
+  final ListView list=new ListView(Main.this);
+  final ArrayList<Item> visible=new ArrayList<>();
+  final ArrayList<String> labels=new ArrayList<>();
+  final ArrayList<TextView> tabs=new ArrayList<>();
+  final int mint=0xff84ebce,muted=0xffa8bad0;
+  int mode=0;
+  int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
+  GradientDrawable pill(int color){
+   GradientDrawable bg=new GradientDrawable();bg.setColor(color);bg.setCornerRadius(dp(14));return bg;
+  }
+  TextView label(String text,int size,int color){
+   TextView t=new TextView(Main.this);t.setText(text);t.setTextSize(size);t.setTextColor(color);t.setGravity(Gravity.CENTER_VERTICAL);return t;
+  }
+  Directory(){
+   root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff0c1421);root.setPadding(dp(16),dp(8),dp(16),0);
+   LinearLayout bar=new LinearLayout(Main.this);
+   TextView brand=label("Viewport",24,0xfff4f8ff);brand.setTypeface(Typeface.DEFAULT_BOLD);
+   bar.addView(brand,new LinearLayout.LayoutParams(0,dp(48),1));
+   Button refresh=new Button(Main.this);refresh.setText("Обновить ПК");refresh.setAllCaps(false);
+   refresh.setOnClickListener(v->{if(token.isEmpty())say("Запустите Start.cmd на сопряжённом ПК");else reload();});
+   bar.addView(refresh);root.addView(bar);
+   search.setSingleLine(true);search.setHint("Поиск по названию или категории");search.setTextSize(16);
+   search.setPadding(dp(14),0,dp(10),0);search.setBackground(pill(0xff1a293d));search.setTextColor(Color.WHITE);search.setHintTextColor(muted);
+   root.addView(search,-1,dp(48));
+   LinearLayout rail=new LinearLayout(Main.this);rail.setPadding(0,dp(7),0,dp(3));
+   for(String title:new String[]{"Каталог","Мои","С ПК"}){
+    TextView t=label(title,15,mint);final int id=tabs.size();tabs.add(t);
+    t.setGravity(Gravity.CENTER);t.setFocusable(true);
+    t.setOnFocusChangeListener((v,f)->{ t.setPaintFlags(f?t.getPaintFlags()|Paint.UNDERLINE_TEXT_FLAG:t.getPaintFlags()&~Paint.UNDERLINE_TEXT_FLAG); });
+    t.setOnClickListener(v->{mode=id;render();list.setSelection(0);if(id==2)reload();});
+    rail.addView(t,new LinearLayout.LayoutParams(0,dp(48),1));
+   }
+   root.addView(rail);info.setTextSize(13);info.setTextColor(muted);info.setPadding(dp(4),dp(4),0,dp(8));root.addView(info);
+   list.setAdapter(this);list.setDividerHeight(dp(1));list.setSelector(0xff304764);
+   list.setOnItemClickListener((parent,v,pos,id)->choose(visible.get(pos)));
+   root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
+   search.addTextChangedListener(new android.text.TextWatcher(){
+    public void beforeTextChanged(CharSequence s,int a,int b,int c){}
+    public void onTextChanged(CharSequence s,int a,int b,int c){}
+    public void afterTextChanged(android.text.Editable s){render();list.setSelection(0);}
+   });
+  }
+  void add(Item i,String group,Set<String> seen,String q){
+   if(mode==1&&i.installed==null||mode==2&&i.data==null)return;
+   if(!(i.title+" "+group+" "+i.id).toLowerCase(Locale.ROOT).contains(q)||!seen.add(i.id))return;
+   visible.add(i);labels.add(group);
+  }
+  void render(){
+   visible.clear();labels.clear();
+   String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);Set<String> seen=new HashSet<>();
+   for(int n=0;n<tabs.size();n++){
+    TextView t=tabs.get(n);t.setBackground(pill(n==mode?mint:0xff0c1421));t.setTextColor(n==mode?0xff0c1421:muted);
+   }
+   for(Item i:local)add(i,"С компьютера",seen,q);
+   for(int r=TV_GROUPS;r<play.length;r++)for(Item i:play[r])add(i,HEAD[r],seen,q);
+   for(Item i:base)add(i,"Android TV",seen,q);
+   for(int r=0;r<TV_GROUPS;r++)for(Item i:play[r])add(i,HEAD[r],seen,q);
+   String status=loading?"Загрузка…":online?"ПК подключён":token.isEmpty()?"ПК не настроен":"ПК недоступен";
+   info.setText((visible.isEmpty()?"Ничего не найдено":"Найдено: "+visible.size())+"   ·   "+status);
+   notifyDataSetChanged();
+  }
+  public int getCount(){return visible.size();}
+  public Item getItem(int n){return visible.get(n);}
+  public long getItemId(int n){return n;}
+  public View getView(int n,View reuse,ViewGroup parent){
+   LinearLayout row=(LinearLayout)reuse;
+   if(row==null){
+    row=new LinearLayout(Main.this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(4),dp(10),dp(4),dp(10));
+    TextView badge=label("",19,mint);badge.setGravity(Gravity.CENTER);badge.setBackground(pill(0xff203848));row.addView(badge,dp(44),dp(44));
+    LinearLayout lines=new LinearLayout(Main.this);lines.setOrientation(LinearLayout.VERTICAL);lines.setPadding(dp(12),0,0,0);
+    lines.addView(label("",17,Color.WHITE));lines.addView(label("",13,muted));row.addView(lines,new LinearLayout.LayoutParams(0,-2,1));
+    row.addView(label("›",24,mint));
+   }
+   Item i=getItem(n);((TextView)row.getChildAt(0)).setText(i.title.isEmpty()?"?":i.title.substring(0,1).toUpperCase(Locale.ROOT));
+   LinearLayout lines=(LinearLayout)row.getChildAt(1);
+   ((TextView)lines.getChildAt(0)).setText(i.title);
+   String action=i.data!=null?i.state:i.disabled?"Отключено":i.installed!=null?"Открыть":"Google Play";
+   ((TextView)lines.getChildAt(1)).setText(labels.get(n)+"  ·  "+action);
+   return row;
+  }
  }
  boolean resumed;
  void scroll(){first=Math.max(0,Math.min(Math.max(first,homeCol-4),Math.min(homeCol,home.length-5)));}
@@ -164,14 +312,25 @@ public class Main extends Activity {
   if(row>=0&&tab==0){homeCol=col;scroll();}
   else if(row<0&&tab==1)col=0;
   Log.i("ViewportTV","tab="+tab+" row="+row+" col="+col+" "+(row<0?"menu":item(row,col)==null?"retry":item(row,col).title));
-  screen.invalidate();
+  redraw();
  }
- void select(int t){tab=t;col=t==0?homeCol:0;if(tab==1)reload();}
+ void select(int t){tab=t;col=t==0?homeCol:0;if(tab==1||touch!=null)reload();}
  public void onBackPressed(){
+  if(touch!=null){
+   if(touch.search.length()>0){touch.search.setText("");return;}
+   if(pm.hasSystemFeature("android.software.leanback")||pm.hasSystemFeature("android.hardware.type.television")){
+    touch=null;setContentView(screen);redraw();return;
+   }
+   finish();return;
+  }
   if(tab==1){select(0);row=0;changed();}
   else if(row<0){row=0;changed();}else finish();
  }
  public boolean onKeyDown(int k,KeyEvent e){
+  if(touch!=null)return super.onKeyDown(k,e);
+  if(k==KeyEvent.KEYCODE_MENU||k==KeyEvent.KEYCODE_SEARCH){
+   touch=new Directory();setContentView(touch.root);touch.render();reload();return true;
+  }
   int dx=k==21?-1:k==22?1:0;
   if(dx!=0){
    if(row<0){int t=Math.max(0,Math.min(1,tab+dx));if(t!=tab)select(t);}
@@ -181,11 +340,11 @@ public class Main extends Activity {
   else if(k==23||k==66){
    if(e.getRepeatCount()!=0||(progress!=null&&progress.isShowing()))return true;
    if(row<0){row=0;if(tab==1&&!loading)reload();}
-   else if(tab==0){if(home[col].installed!=null)launch(home[col]);else market(home[col]);}
+   else if(tab==0){if(home[col].id.equals(IDS[0]))choose(home[col]);else if(home[col].installed!=null)launch(home[col]);else market(home[col]);}
    else if(item(row,col)==null)reload();
    else if(item(row,col).data==null){
     Item pick=item(row,col);
-    new AlertDialog.Builder(this).setTitle(pick.title).setMessage("Открыть страницу в Google Play? Доступность приложения для этого телевизора определяет магазин.")
+    new AlertDialog.Builder(this).setTitle(pick.title).setMessage("Открыть страницу в Google Play? Доступность приложения для этого устройства определяет магазин.")
       .setNegativeButton("Назад",null).setPositiveButton("Google Play",(d,w)->market(pick)).show();
    }
    else options(item(row,col));
@@ -224,7 +383,7 @@ public class Main extends Activity {
   if(c.getResponseCode()!=200){c.disconnect();throw new IOException("Нет связи с каталогом");}return c;
  }
  void reload(){
-  int seq=++request;if(token.isEmpty()){loading=false;online=false;screen.invalidate();return;}loading=true;screen.invalidate();
+  int seq=++request;if(token.isEmpty()){loading=false;online=false;redraw();return;}loading=true;redraw();
   new Thread(()->{
    JSONArray arr=null;
    try{
@@ -248,8 +407,9 @@ public class Main extends Activity {
  }
  void transfer(Item i,boolean install){
   long total=i.data.optLong("total");
+  if(progress!=null&&progress.isShowing())return;
   if(install&&new StatFs(Environment.getDataDirectory().getPath()).getAvailableBytes()<total*2+100*1048576L){
-   say("Мало места на телевизоре");return;
+   say("Мало места на устройстве");return;
   }
   cancel=false;progress=new ProgressDialog(this);
   progress.setTitle((install?"Загрузка · ":"Проверка · ")+i.title);
@@ -483,7 +643,7 @@ public class Main extends Activity {
    Item i=item(active,col);
    String status=loading?"Подключение к ПК…":online?"ПК подключён":"ПК недоступен   ·   Запустите Start.cmd";
    p.setColor(loading?muted:online?highlight:0xffebba79);c.drawCircle(81,135,4,p);
-   text(c,status,95,142,19,muted,false,505);
+   text(c,status,95,142,19,muted,false,505);text(c,"Меню  ·  Поиск",94,177,18,highlight,true,300);
    String title=i==null?(loading?"Подключение…":online?"Всё установлено":"Нет связи с ПК"):i.title;
    String detail=i==null?(loading?"":online?"Новых приложений и обновлений нет":"ОК для повторного подключения"):headings.get(active);
    if(i!=null&&i.data!=null)detail="С компьютера   ·   "+i.state+"   ·   "+(i.installed==null?i.version:i.installed.versionName)+(i.update?" → "+i.version:"");

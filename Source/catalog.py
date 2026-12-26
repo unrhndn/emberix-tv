@@ -1,4 +1,4 @@
-"""Личная библиотека для Android TV. Python 3.11+ / Windows."""
+"""Личная библиотека для Android. Python 3.11+ / Windows."""
 import zipfile, base64, hmac, hashlib, http.server, json, os, re, secrets, shutil, subprocess, threading, time
 from pathlib import Path
 
@@ -22,15 +22,31 @@ def digest(p):
 def scan(p):
     out = run(mp,'-Scan','-ScanType','3','-File',p,'-DisableRemediation',timeout=600)
     print(p.name, '— Defender OK')
-cachefile = root/'.checks'
-cache = json.loads(cachefile.read_text('utf8')) if cachefile.exists() else {}
+def compatible(minimum, native, sdk, abis):
+    return minimum <= sdk and (not native or bool(set(native).intersection(abis)))
+def profile():
+    if ':' in tv: run(adb,'connect',tv,timeout=12)
+    def prop(name): return device('shell','getprop',name)
+    if prop('ro.product.model')!=config['model']: raise ValueError('Модель не совпадает с pc.json')
+    sdk=int(prop('ro.build.version.sdk'))
+    abis=tuple(filter(None,(prop('ro.product.cpu.abilist') or prop('ro.product.cpu.abi')).split(',')))
+    if sdk<21 or not abis: raise ValueError('Нужен Android 5.0+ и список ABI')
+    return sdk,abis
+def connect():
+    global sdk,abis,cachefile,cache
+    sdk,abis=profile()
+    print('Android API',sdk,' / ',','.join(abis))
+    tag=hashlib.sha256(repr((sdk,abis)).encode()).hexdigest()[:16]
+    cachefile=root/('.checks-'+tag)
+    cache=json.loads(cachefile.read_text('utf8')) if cachefile.exists() else {}
+
 def inspect(p):
     if p.is_symlink() or not p.resolve().is_relative_to(apps.resolve()):
         raise ValueError('ссылка вне Apps')
     h = digest(p)
     if h not in cache:
         scan(p)
-        sig = run(java,'-jar',bt/'lib/apksigner.jar','verify','--min-sdk-version','25','--max-sdk-version','25','--print-certs',p)
+        sig = run(java,'-jar',bt/'lib/apksigner.jar','verify','--min-sdk-version',str(sdk),'--max-sdk-version',str(sdk),'--print-certs',p)
         cert = re.search(r'certificate SHA-256 digest: ([a-f0-9]+)',sig)[1]
         a = subprocess.run([bt/'aapt.exe','dump','badging',p], capture_output=True,timeout=30)
         # Zona's banner resource resides in the TV density split.
@@ -38,11 +54,16 @@ def inspect(p):
             raise ValueError('нечитаемый манифест APK')
         info = a.stdout.decode('utf8','replace')
         d = dict(re.findall(r"(\w+)='([^']*)'",info.splitlines()[0]))
-        sdk = re.search(r"^sdkVersion:'([^']+)",info,re.M)
+        minimum = re.search(r"^sdkVersion:'([^']+)",info,re.M)
         abi = re.search(r"^native-code:(.*)",info,re.M)
         label = re.search(r"^application-label(?:-ru)?:'([^']+)",info,re.M)
-        if (sdk and int(sdk[1])>25) or (abi and "'armeabi-v7a'" not in abi[1] and "'armeabi'" not in abi[1]):
-            raise ValueError('не подходит для API 25 / ARMv7')
+        if a.returncode and not minimum: raise ValueError('не удалось проверить совместимость APK')
+        if not d.get('name') or not d.get('versionCode'): raise ValueError('не удалось прочитать пакет')
+        native=re.findall(r"'([^']+)'",abi[1]) if abi else []
+        with zipfile.ZipFile(p) as archive:
+            native.extend(x.split('/')[1] for x in archive.namelist() if x.startswith('lib/') and x.endswith('.so') and x.count('/')==2)
+        if not compatible(int(minimum[1]) if minimum else 1,native,sdk,abis):
+            raise ValueError('не подходит для API %s / %s'%(sdk,','.join(abis)))
         if digest(p)!=h: raise ValueError('файл изменился')
         cache[h] = dict(id=d['name'],version=d['versionName'],code=int(d['versionCode']),split=d.get('split',''),cert=cert,
                         title=names.get(d['name'],label[1] if label else d['name']),size=p.stat().st_size,sha=h)
@@ -105,18 +126,17 @@ def device(*args):
 def link():
     while True:
         try:
-            if ':' in tv: run(adb,'connect',tv,timeout=12)
-            if device('shell','getprop','ro.product.model')!=config['model']: raise ValueError()
+            if profile()!=(sdk,abis): raise ValueError('Профиль Android изменился, перезапустите каталог')
             if 'tcp:38741 tcp:38741' not in device('reverse','--list'):
                 device('reverse','tcp:38741','tcp:38741')
             if not (root/'.paired').exists() or (root/'.paired').read_text().strip()!=hashlib.sha256(key.encode()).hexdigest():
                 result=device('shell','am','start','-n','local.orbita.community/.Main','--es','pair',key)
-                if 'Error' in result: raise ValueError()
+                if 'Error' in result or 'Exception' in result: raise ValueError()
                 (root/'.paired').write_text(hashlib.sha256(key.encode()).hexdigest())
-            if not getattr(link,'ok',False): print('Android TV подключён')
+            if not getattr(link,'ok',False): print('Android подключён')
             link.ok=True
         except Exception:
-            if getattr(link,'ok',None)!=False: print('Ожидание Android TV',tv)
+            if getattr(link,'ok',None)!=False: print('Ожидание Android',tv)
             link.ok=False
         time.sleep(15)
 if __name__=='__main__':
@@ -124,7 +144,10 @@ if __name__=='__main__':
     if not config.get('model') or not tv: raise SystemExit('Укажите tv и model в pc.json')
     if not all(f.is_file() for f in (java,bt/'aapt.exe',bt/'lib/apksigner.jar')):
         raise SystemExit('Укажите в pc.json папки инструментов этого ПК')
+    try: connect()
+    except Exception as e: raise SystemExit('Проверьте подключение Android и модель в pc.json: '+str(e))
     library=index()
+    print('Записей в библиотеке:',len(library[0]))
     if '--check' not in __import__('sys').argv:
         server=http.server.ThreadingHTTPServer(('127.0.0.1',38741),Handler)
         threading.Thread(target=link,daemon=True).start()

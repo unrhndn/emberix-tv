@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewport TV — установщик APK и приложений для Android TV 7.1 (API 25)</title>
+<meta name="description" content="Скачать Viewport TV Community для Android TV 7.1. Установка APK и split-APK с ПК через ADB, каталог приложений, управление пультом и инструкция для Windows.">
+<link rel="canonical" href="https://unrhndn.github.io/viewport-tv/">
+<link rel="sitemap" type="application/xml" href="https://unrhndn.github.io/viewport-tv/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Viewport TV">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Viewport TV — установщик APK и приложений для Android TV 7.1 (API 25)">
+<meta property="og:description" content="Скачать Viewport TV Community для Android TV 7.1. Установка APK и split-APK с ПК через ADB, каталог приложений, управление пультом и инструкция для Windows.">
+<meta property="og:url" content="https://unrhndn.github.io/viewport-tv/">
+<meta property="og:image" content="https://unrhndn.github.io/viewport-tv/home-1.5.0.png">
+<meta property="og:image:alt" content="Главный экран Viewport TV с выбранным Netflix">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Место для тегов подтверждения прав, выданных владельцу сайта. -->
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Viewport TV",
+      "alternateName": "Viewport TV — Android TV 7.1 installer",
+      "url": "https://unrhndn.github.io/viewport-tv/",
+      "description": "Скачать Viewport TV Community для Android TV 7.1. Установка APK и split-APK с ПК через ADB, каталог приложений, управление пультом и инструкция для Windows.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android 5.0+",
+      "softwareVersion": "1.6.0 (предварительная версия)",
+      "downloadUrl": "https://github.com/unrhndn/viewport-tv/releases/download/v1.6.0/Viewport-TV-Community-1.6.0.apk",
+      "screenshot": [
+        "https://unrhndn.github.io/viewport-tv/home-1.5.0.png",
+        "https://unrhndn.github.io/viewport-tv/store/cinema-1.5.0.png"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какую версию Viewport TV скачать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для Android TV 7.1 доступна стабильная Community 1.5.0. Предварительная 1.6.0 добавляет сенсорный интерфейс и 163 карточки. Её минимальная версия системы — Android 5.0. Запуск на всех моделях не проверен."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли постоянно включённый компьютер?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Главный экран и встроенный каталог работают без ПК. Компьютер нужен для доступа к собственной библиотеке APK. Пока идёт передача, оставьте компьютер включённым и не закрывайте окно сервера."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли установить приложение без Google Play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, если у вас есть совместимый APK из доверенного источника и Android разрешает установку. Сторонние приложения в поставку не входят. Доступность онлайн-сервисов зависит от их разработчиков."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Поддерживаются ли split-APK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Поместите базовый APK и все его части в одну подпапку. Сервер сверяет имя пакета, версию и сертификат. Viewport TV передаёт комплект в одну сессию системного установщика Android."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как защищена передача с ПК?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сервер слушает только 127.0.0.1. Подключение идёт через авторизованный ADB reverse. Запросы подписываются с помощью токена сопряжения. Телевизор сверяет SHA-256 каждого файла. Не открывайте порты сервера и ADB в интернете."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><a class="brand" href="./" aria-label="Viewport TV, главная"><svg width="33" height="30" viewBox="0 0 33 30" aria-hidden="true"><path fill="#eef6ff" d="M0 2H8L20 27H12Z"/><path fill="#6be5d4" d="M25 2H33L21 27H13Z"/></svg>Viewport <b>TV</b></a>
+<nav aria-label="Навигация"><a href="#install">Установка</a><a href="#faq">Вопросы</a><a href="https://github.com/unrhndn/viewport-tv">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">Community 1.6.0 · Предварительная версия</p>
+<h1>Viewport TV — установщик APK и приложений для Android TV 7.1 (API 25)</h1>
+<p>Запускайте приложения с пульта и устанавливайте совместимые APK со своего компьютера. В новом каталоге 163 карточки и поиск по названию.</p>
+<div class="buttons"><a class="primary" href="https://github.com/unrhndn/viewport-tv/releases/download/v1.6.0/Viewport-TV-Community-1.6.0.apk">Скачать APK 1.6.0 <span aria-hidden="true">↓</span></a><a href="https://github.com/unrhndn/viewport-tv/releases/tag/v1.5.0">Стабильная 1.5.0</a></div>
+<a class="small" href="https://github.com/unrhndn/viewport-tv/releases/tag/v1.6.0">Что изменилось и как проверить SHA-256 ↗</a></div>
+<figure><a href="home-1.5.0.png"><img src="home-1.5.0.png" width="1280" height="720" alt="Главный экран Viewport TV с Netflix и рядом приложений"></a><figcaption>01 &nbsp; Главный экран · Philips, Android TV 7.1.2</figcaption></figure>
+</section>
+<section class="guide" id="install">
+<figure><a href="store/cinema-1.5.0.png"><img src="store/cinema-1.5.0.png" width="1280" height="720" alt="Магазин Google Play, раздел Кино и сериалы с Иви, Okko и Wink" loading="lazy"></a><figcaption>02 &nbsp; Магазин · Кино и сериалы</figcaption></figure>
+<div><h2>Как установить Viewport TV</h2>
+<ol><li>Скачайте APK и сравните его контрольную сумму с указанной на странице релиза.</li>
+<li>Перенесите файл на устройство. Откройте его и подтвердите установку, если Android её разрешает.</li>
+<li>Запустите Viewport TV. Для перехода в магазин с главного ряда нажмите на пульте <strong>↑ → ↓</strong>.</li></ol>
+<a href="https://github.com/unrhndn/viewport-tv/blob/main/docs/android-tv-apk.md">Как подключить библиотеку с ПК ↗</a></div>
+</section>
+<p class="note">Оба снимка сделаны в личной версии 1.5.0. В Community пять сменных фонов и системные значки приложений.</p>
+<section id="faq"><h2>Частые вопросы</h2><details><summary>Какую версию Viewport TV скачать?</summary><p>Для Android TV 7.1 доступна стабильная Community 1.5.0. Предварительная 1.6.0 добавляет сенсорный интерфейс и 163 карточки. Её минимальная версия системы — Android 5.0. Запуск на всех моделях не проверен.</p></details>
+<details><summary>Нужен ли постоянно включённый компьютер?</summary><p>Главный экран и встроенный каталог работают без ПК. Компьютер нужен для доступа к собственной библиотеке APK. Пока идёт передача, оставьте компьютер включённым и не закрывайте окно сервера.</p></details>
+<details><summary>Можно ли установить приложение без Google Play?</summary><p>Да, если у вас есть совместимый APK из доверенного источника и Android разрешает установку. Сторонние приложения в поставку не входят. Доступность онлайн-сервисов зависит от их разработчиков.</p></details>
+<details><summary>Поддерживаются ли split-APK?</summary><p>Да. Поместите базовый APK и все его части в одну подпапку. Сервер сверяет имя пакета, версию и сертификат. Viewport TV передаёт комплект в одну сессию системного установщика Android.</p></details>
+<details><summary>Как защищена передача с ПК?</summary><p>Сервер слушает только 127.0.0.1. Подключение идёт через авторизованный ADB reverse. Запросы подписываются с помощью токена сопряжения. Телевизор сверяет SHA-256 каждого файла. Не открывайте порты сервера и ADB в интернете.</p></details>
+</section>
+</main>
+<footer><div><strong lang="en">Viewport TV — Android TV 7.1 installer</strong><p>Проект не аффилирован с Google, Philips, Sony и Xiaomi. Пользователь отвечает за устанавливаемые APK и соблюдение лицензий.</p></div>
+<a href="sitemap.xml">Карта сайта</a><a href="https://github.com/unrhndn/viewport-tv/issues">Сообщить об ошибке ↗</a></footer>
+</body></html>
