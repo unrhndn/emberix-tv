@@ -22,7 +22,7 @@
 
 В версии 1.5.0 «Орбита» стала Viewport TV. Изменились название, значок, баннер и шапка приложения. Старая Community обновляется поверх версии 1.4.1.
 
-[![Магазин Viewport TV на Philips](store/library.png)](../README.md)
+[![Личная версия Viewport TV на Philips, раздел «Кино и сериалы»](store/cinema-1.5.0.png)](../README.md)
 
 ## Все версии для Android TV
 
