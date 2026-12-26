@@ -163,7 +163,7 @@ public class Main extends Activity {
  void changed(){
   if(row>=0&&tab==0){homeCol=col;scroll();}
   else if(row<0&&tab==1)col=0;
-  Log.i("Orbita","tab="+tab+" row="+row+" col="+col+" "+(row<0?"menu":item(row,col)==null?"retry":item(row,col).title));
+  Log.i("ViewportTV","tab="+tab+" row="+row+" col="+col+" "+(row<0?"menu":item(row,col)==null?"retry":item(row,col).title));
   screen.invalidate();
  }
  void select(int t){tab=t;col=t==0?homeCol:0;if(tab==1)reload();}
@@ -235,14 +235,14 @@ public class Main extends Activity {
      if(!mac(nonce+body).equals(c.getHeaderField("X-Signature")))throw new IOException("MAC");
      arr=new JSONArray(body);
     }finally{c.disconnect();}
-   }catch(Exception e){Log.w("Orbita","catalog "+e);}
+   }catch(Exception e){Log.w("ViewportTV","catalog "+e);}
    final JSONArray data=arr;
    runOnUiThread(()->{
     if(seq!=request)return;
     loading=false;online=data!=null;local.clear();
     if(online)for(int n=0;n<data.length();n++){JSONObject d=data.optJSONObject(n);if(d!=null)local.add(new Item(d.optString("id"),d.optString("title"),d));}
     rebuild();changed();
-    Log.i("Orbita","catalog count="+local.size());
+    Log.i("ViewportTV","catalog count="+local.size());
    });
   }).start();
  }
@@ -283,12 +283,12 @@ public class Main extends Activity {
      }finally{c.disconnect();}
     }
     if(cancel||received!=total)throw new IOException();
-    Log.i("Orbita","verified "+i.id+" bytes="+received+" parts="+parts.length()+" install="+install);
+    Log.i("ViewportTV","verified "+i.id+" bytes="+received+" parts="+parts.length()+" install="+install);
     if(install){
      PendingIntent pi=PendingIntent.getActivity(this,sid,new Intent(this,Result.class),PendingIntent.FLAG_UPDATE_CURRENT);
      session.commit(pi.getIntentSender());committed=true;
     }else runOnUiThread(()->say("Загрузка проверена · "+i.title+" · SHA-256 совпадает"));
-   }catch(Exception e){Log.w("Orbita","transfer",e);if(!cancel)runOnUiThread(()->say("Ошибка загрузки или установки. Проверьте ПК и свободное место."));}
+   }catch(Exception e){Log.w("ViewportTV","transfer",e);if(!cancel)runOnUiThread(()->say("Ошибка загрузки или установки. Проверьте ПК и свободное место."));}
    finally{
     if(session!=null)session.close();
     if(!committed&&sid>=0)try{installer.abandonSession(sid);}catch(Exception ignored){}
@@ -363,9 +363,13 @@ public class Main extends Activity {
    cards.put(i.id,b);return b;
   }
   void nav(Canvas c){
-   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(4);p.setColor(0xff9baabc);
-   c.drawCircle(79,60,13,p);p.setStyle(Paint.Style.FILL);c.drawCircle(94,45,3.8f,p);
-   text(c,"Орбита",110,69,28,white,true,160);
+   p.setStyle(Paint.Style.FILL);
+   Path v=new Path();v.moveTo(62,46);v.lineTo(70.4f,46);v.lineTo(80.2f,62.8f);v.lineTo(76,74.35f);v.close();
+   p.setColor(0xffeff6fd);c.drawPath(v,p);
+   v.reset();v.moveTo(76,74.35f);v.lineTo(88.6f,46);v.lineTo(97,46);v.lineTo(83,74.35f);v.close();
+   p.setColor(0xff67e4d8);c.drawPath(v,p);
+   text(c,"Viewport",108,69,28,0xffeff6fd,true,150);
+   text(c,"TV",116+p.measureText("Viewport"),69,28,0xff67e4d8,true,55);
    for(int j=0;j<2;j++){
     int x=795+j*155;
     if(tab==j&&row<0)box(c,x-18,35,137,51,27,0xff23414b);
@@ -400,7 +404,7 @@ public class Main extends Activity {
     post(()->{
      if(!id.equals(wanted)||isDestroyed())return;
      previous=photo;photo=result;fade=SystemClock.uptimeMillis();
-     Log.i("Orbita","art "+id+" "+(photo==null?"fallback":"ready"));
+     Log.i("ViewportTV","art "+id+" "+(photo==null?"fallback":"ready"));
      invalidate();
     });
    });

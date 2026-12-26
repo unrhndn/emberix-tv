@@ -19,8 +19,8 @@ try{
  Invoke-BuildStep "$Jdk\bin\java.exe" -cp "$Tools\lib\d8.jar" com.android.tools.r8.D8 --min-api 25 --lib $AndroidJar --output "$build\dex" "$build\app.jar"
  Invoke-BuildStep "$Jdk\bin\jar.exe" uf "$build\app.apk" -C "$build\dex" classes.dex
  Invoke-BuildStep "$Tools\zipalign.exe" -f 4 "$build\app.apk" "$build\aligned.apk"
- Invoke-BuildStep "$Jdk\bin\java.exe" -jar "$Tools\lib\apksigner.jar" sign --ks $ks --ks-pass "file:$pass" --v4-signing-enabled false --out "..\Orbita.apk" "$build\aligned.apk"
- Invoke-BuildStep "$Jdk\bin\java.exe" -jar "$Tools\lib\apksigner.jar" verify --verbose --print-certs "..\Orbita.apk"
+ Invoke-BuildStep "$Jdk\bin\java.exe" -jar "$Tools\lib\apksigner.jar" sign --ks $ks --ks-pass "file:$pass" --v4-signing-enabled false --out "..\Viewport-TV.apk" "$build\aligned.apk"
+ Invoke-BuildStep "$Jdk\bin\java.exe" -jar "$Tools\lib\apksigner.jar" verify --verbose --print-certs "..\Viewport-TV.apk"
 }finally{Pop-Location}
 
 
