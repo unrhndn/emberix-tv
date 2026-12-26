@@ -1,0 +1,14 @@
+Apps/
+pc.json
+.pair*
+.checks
+*.apk
+*.p12
+*.jks
+*.keystore
+sign.txt
+build*/
+__pycache__/
+*.pyc
+*.log
+.env*

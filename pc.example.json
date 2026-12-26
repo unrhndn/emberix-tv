@@ -1,0 +1,7 @@
+{
+  "tv": "",
+  "model": "",
+  "adb": "C:/Android/sdk/platform-tools/adb.exe",
+  "java": "C:/Java/jdk-17/bin/java.exe",
+  "bt": "C:/Android/sdk/build-tools/33.0.2"
+}
