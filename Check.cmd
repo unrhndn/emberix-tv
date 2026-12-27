@@ -12,7 +12,7 @@ import hashlib,hmac,json,subprocess,sys,http.client,secrets
 def check():
     root=Path(__file__).resolve().parent
     port=38741
-    print('Viewport TV')
+    print('Emberix TV')
     if not (root/'pc.json').exists() or not (root/'.pair').exists():
         print('Не найдена настройка каталога. Проверьте папку магазина и Start.cmd.');return
     cfg=json.loads((root/'pc.json').read_text('utf8'))

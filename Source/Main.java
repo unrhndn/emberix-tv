@@ -146,7 +146,7 @@ public class Main extends Activity {
   catch(Exception e){web("https://play.google.com/store/apps/details?id="+Uri.encode(i.id));}
  }
  Directory touch;
- void redraw(){if(touch==null){if(screen!=null)screen.invalidate();}else touch.render();}
+ void redraw(){if(touch!=null)touch.render();else if(screen!=null)screen.invalidate();}
  void web(String url){
   Intent open=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
   if(url.contains("youtube.com")){
@@ -184,7 +184,7 @@ public class Main extends Activity {
   final ArrayList<Item> visible=new ArrayList<>();
   final ArrayList<String> labels=new ArrayList<>();
   final ArrayList<TextView> tabs=new ArrayList<>();
-  final int mint=0xff84ebce,muted=0xffa8bad0;
+  final int lilac=0xffb59cff,muted=0xffa8bad0;
   int mode=0;
   int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
   GradientDrawable pill(int color){
@@ -194,26 +194,26 @@ public class Main extends Activity {
    TextView t=new TextView(Main.this);t.setText(text);t.setTextSize(size);t.setTextColor(color);t.setGravity(Gravity.CENTER_VERTICAL);return t;
   }
   Directory(){
-   root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff0c1421);root.setPadding(dp(16),dp(8),dp(16),0);
+   root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(0xff0c0d16);root.setPadding(dp(16),dp(8),dp(16),0);
    LinearLayout bar=new LinearLayout(Main.this);
-   TextView brand=label("Viewport",24,0xfff4f8ff);brand.setTypeface(Typeface.DEFAULT_BOLD);
+   TextView brand=label("Emberix TV",22,0xffe0dff0);brand.setTypeface(Typeface.DEFAULT_BOLD);
    bar.addView(brand,new LinearLayout.LayoutParams(0,dp(48),1));
    Button refresh=new Button(Main.this);refresh.setText("Обновить ПК");refresh.setAllCaps(false);
    refresh.setOnClickListener(v->{if(token.isEmpty())say("Запустите Start.cmd на сопряжённом ПК");else reload();});
    bar.addView(refresh);root.addView(bar);
    search.setSingleLine(true);search.setHint("Поиск по названию или категории");search.setTextSize(16);
-   search.setPadding(dp(14),0,dp(10),0);search.setBackground(pill(0xff1a293d));search.setTextColor(Color.WHITE);search.setHintTextColor(muted);
+   search.setPadding(dp(14),0,dp(10),0);search.setBackground(pill(0xff27232c));search.setTextColor(0xffe1def1);search.setHintTextColor(muted);
    root.addView(search,-1,dp(48));
    LinearLayout rail=new LinearLayout(Main.this);rail.setPadding(0,dp(7),0,dp(3));
    for(String title:new String[]{"Каталог","Мои","С ПК"}){
-    TextView t=label(title,15,mint);final int id=tabs.size();tabs.add(t);
+    TextView t=label(title,15,lilac);final int id=tabs.size();tabs.add(t);
     t.setGravity(Gravity.CENTER);t.setFocusable(true);
     t.setOnFocusChangeListener((v,f)->{ t.setPaintFlags(f?t.getPaintFlags()|Paint.UNDERLINE_TEXT_FLAG:t.getPaintFlags()&~Paint.UNDERLINE_TEXT_FLAG); });
     t.setOnClickListener(v->{mode=id;render();list.setSelection(0);if(id==2)reload();});
     rail.addView(t,new LinearLayout.LayoutParams(0,dp(48),1));
    }
    root.addView(rail);info.setTextSize(13);info.setTextColor(muted);info.setPadding(dp(4),dp(4),0,dp(8));root.addView(info);
-   list.setAdapter(this);list.setDividerHeight(dp(1));list.setSelector(0xff304764);
+   list.setAdapter(this);list.setDividerHeight(dp(1));list.setSelector(0xff4d426b);
    list.setOnItemClickListener((parent,v,pos,id)->choose(visible.get(pos)));
    root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
    search.addTextChangedListener(new android.text.TextWatcher(){
@@ -231,7 +231,7 @@ public class Main extends Activity {
    visible.clear();labels.clear();
    String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);Set<String> seen=new HashSet<>();
    for(int n=0;n<tabs.size();n++){
-    TextView t=tabs.get(n);t.setBackground(pill(n==mode?mint:0xff0c1421));t.setTextColor(n==mode?0xff0c1421:muted);
+    TextView t=tabs.get(n);t.setBackground(pill(n==mode?lilac:0xff0c0d16));t.setTextColor(n==mode?0xff0c0d16:muted);
    }
    for(Item i:local)add(i,"С компьютера",seen,q);
    for(int r=TV_GROUPS;r<play.length;r++)for(Item i:play[r])add(i,HEAD[r],seen,q);
@@ -248,12 +248,12 @@ public class Main extends Activity {
    LinearLayout row=(LinearLayout)reuse;
    if(row==null){
     row=new LinearLayout(Main.this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(4),dp(10),dp(4),dp(10));
-    TextView badge=label("",19,mint);badge.setGravity(Gravity.CENTER);badge.setBackground(pill(0xff203848));row.addView(badge,dp(44),dp(44));
+    ImageView badge=new ImageView(Main.this);badge.setAlpha(.84f);badge.setClipToOutline(true);badge.setBackground(pill(0xff302449));row.addView(badge,dp(44),dp(44));
     LinearLayout lines=new LinearLayout(Main.this);lines.setOrientation(LinearLayout.VERTICAL);lines.setPadding(dp(12),0,0,0);
-    lines.addView(label("",17,Color.WHITE));lines.addView(label("",13,muted));row.addView(lines,new LinearLayout.LayoutParams(0,-2,1));
-    row.addView(label("›",24,mint));
+    lines.addView(label("",17,0xffe1def1));lines.addView(label("",13,muted));row.addView(lines,new LinearLayout.LayoutParams(0,-2,1));
+    row.addView(label("›",24,lilac));
    }
-   Item i=getItem(n);((TextView)row.getChildAt(0)).setText(i.title.isEmpty()?"?":i.title.substring(0,1).toUpperCase(Locale.ROOT));
+   Item i=getItem(n);ImageView image=(ImageView)row.getChildAt(0);Bitmap icon=screen.smallIcon(i.id);if(icon!=null)image.setImageBitmap(icon);else image.setImageDrawable(icons.get(i.id));
    LinearLayout lines=(LinearLayout)row.getChildAt(1);
    ((TextView)lines.getChildAt(0)).setText(i.title);
    String action=i.data!=null?i.state:i.disabled?"Отключено":i.installed!=null?"Открыть":"Google Play";
@@ -311,7 +311,7 @@ public class Main extends Activity {
  void changed(){
   if(row>=0&&tab==0){homeCol=col;scroll();}
   else if(row<0&&tab==1)col=0;
-  Log.i("ViewportTV","tab="+tab+" row="+row+" col="+col+" "+(row<0?"menu":item(row,col)==null?"retry":item(row,col).title));
+  Log.i("EmberixTV","tab="+tab+" row="+row+" col="+col+" "+(row<0?"menu":item(row,col)==null?"retry":item(row,col).title));
   redraw();
  }
  void select(int t){tab=t;col=t==0?homeCol:0;if(tab==1||touch!=null)reload();}
@@ -394,14 +394,14 @@ public class Main extends Activity {
      if(!mac(nonce+body).equals(c.getHeaderField("X-Signature")))throw new IOException("MAC");
      arr=new JSONArray(body);
     }finally{c.disconnect();}
-   }catch(Exception e){Log.w("ViewportTV","catalog "+e);}
+   }catch(Exception e){Log.w("EmberixTV","catalog "+e);}
    final JSONArray data=arr;
    runOnUiThread(()->{
     if(seq!=request)return;
     loading=false;online=data!=null;local.clear();
     if(online)for(int n=0;n<data.length();n++){JSONObject d=data.optJSONObject(n);if(d!=null)local.add(new Item(d.optString("id"),d.optString("title"),d));}
     rebuild();changed();
-    Log.i("ViewportTV","catalog count="+local.size());
+    Log.i("EmberixTV","catalog count="+local.size());
    });
   }).start();
  }
@@ -443,12 +443,12 @@ public class Main extends Activity {
      }finally{c.disconnect();}
     }
     if(cancel||received!=total)throw new IOException();
-    Log.i("ViewportTV","verified "+i.id+" bytes="+received+" parts="+parts.length()+" install="+install);
+    Log.i("EmberixTV","verified "+i.id+" bytes="+received+" parts="+parts.length()+" install="+install);
     if(install){
      PendingIntent pi=PendingIntent.getActivity(this,sid,new Intent(this,Result.class),PendingIntent.FLAG_UPDATE_CURRENT);
      session.commit(pi.getIntentSender());committed=true;
     }else runOnUiThread(()->say("Загрузка проверена · "+i.title+" · SHA-256 совпадает"));
-   }catch(Exception e){Log.w("ViewportTV","transfer",e);if(!cancel)runOnUiThread(()->say("Ошибка загрузки или установки. Проверьте ПК и свободное место."));}
+   }catch(Exception e){Log.w("EmberixTV","transfer",e);if(!cancel)runOnUiThread(()->say("Ошибка загрузки или установки. Проверьте ПК и свободное место."));}
    finally{
     if(session!=null)session.close();
     if(!committed&&sid>=0)try{installer.abandonSession(sid);}catch(Exception ignored){}
@@ -459,7 +459,7 @@ public class Main extends Activity {
  class Screen extends View{
   final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG|Paint.DITHER_FLAG);
   final Typeface medium=Typeface.create("sans-serif-medium",0);
-  final int white=0xffe7ebf1,muted=0xffc0c8d5,ink=0xff07090f,highlight=0xff80d4d6;
+  final int white=0xffe0def0,muted=0xffc0c8d5,ink=0xff090a12,highlight=0xffb69bff;
   final String[] copy={
    "Видео, прямые эфиры и любимые каналы",
    "Шоу, сериалы и телеканалы в эфире",
@@ -500,82 +500,116 @@ public class Main extends Activity {
    p.setShader(new LinearGradient(0,0,x,y,colors,stops,Shader.TileMode.CLAMP));
    p.setAlpha(255);c.drawRect(0,0,1280,720,p);p.setShader(null);
   }
-  Bitmap card(Item i){
-   Bitmap cached=cards.get(i.id);
-   if(cached!=null)return cached;
-   Bitmap b=Bitmap.createBitmap(320,180,Bitmap.Config.ARGB_8888);
-   Canvas cc=new Canvas(b);
-   float hue=(i.id.hashCode()&0xffff)%360;
-   int accent=Color.HSVToColor(new float[]{hue,.61f,.45f});
-   p.setShader(new LinearGradient(0,0,320,180,accent,0xff10141f,Shader.TileMode.CLAMP));
-   p.setAlpha(255);cc.drawRect(0,0,320,180,p);p.setShader(null);
-   Drawable icon=icons.get(i.id);
-   if(icon!=null){
-    icon.setBounds(118,22,202,106);icon.draw(cc);
-   }
-   p.setTypeface(medium);
-   p.setTextSize(33);
-   float w=p.measureText(i.title);
-   if(w>278)p.setTextSize(33*278/w);
-   p.setTextAlign(Paint.Align.CENTER);p.setColor(0xfff5f7fc);
-   cc.drawText(i.title,160,icon==null?102:151,p);
-   p.setTextAlign(Paint.Align.LEFT);
-   cards.put(i.id,b);return b;
+  final android.util.LruCache<String,Bitmap> smallIcons=new android.util.LruCache<>(28);
+  Bitmap read(String name,int maxWidth){
+   try{
+    BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;o.inScaled=false;
+    try(InputStream stream=getAssets().open(name)){BitmapFactory.decodeStream(stream,null,o);}
+    o.inJustDecodeBounds=false;o.inSampleSize=1;
+    while(o.outWidth/o.inSampleSize>maxWidth)o.inSampleSize*=2;
+    try(InputStream stream=getAssets().open(name)){return BitmapFactory.decodeStream(stream,null,o);}
+   }catch(IOException ex){return null;}
   }
+  Bitmap smallIcon(String id){
+   Bitmap b=smallIcons.get(id);
+   if(b==null){b=read("marks/"+id+".webp",128);if(b!=null)smallIcons.put(id,b);}
+   return b;
+  }
+  Bitmap card(Item i){
+   Bitmap saved=cards.get(i.id);if(saved!=null)return saved;
+   Bitmap b=Bitmap.createBitmap(384,216,Bitmap.Config.ARGB_8888);
+   Canvas cc=new Canvas(b);cc.drawColor(0xff161623);
+   Paint brush=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+   Bitmap logo=read(i.id+".dark.png",1000);
+   Bitmap banner=null;
+   if(i.id.equals(IDS[1])){banner=read(i.id+".banner.webp",1024);logo=null;}
+   else if(i.id.equals(IDS[4]))banner=read(i.id+".banner.png",1024);
+   else if(logo==null)banner=read(i.id+".banner.jpg",1024);
+   if(i.id.equals(IDS[3])&&smallIcon(i.id)!=null){
+    Bitmap mark=smallIcon(i.id);
+    int inset=mark.getWidth()/6;
+    cc.drawColor(mark.getPixel(mark.getWidth()/2,inset));
+    cc.drawBitmap(mark,new Rect(inset,inset,mark.getWidth()-inset,mark.getHeight()-inset),new Rect(84,0,300,216),brush);
+   }else if(banner!=null){
+    float scale=Math.max(384f/banner.getWidth(),216f/banner.getHeight());
+    if(i.id.equals(IDS[2]))scale=Math.min(384f/banner.getWidth(),216f/banner.getHeight());
+    float x=scale*banner.getWidth()/2,y=scale*banner.getHeight()/2;
+    cc.drawColor(banner.getPixel(1,1));cc.drawBitmap(banner,null,new RectF(192-x,108-y,192+x,108+y),brush);
+   }else if(logo!=null){
+    float scale=Math.min(280f/logo.getWidth(),119f/logo.getHeight());
+    float x=scale*logo.getWidth()/2,y=scale*logo.getHeight()/2;
+    cc.drawColor(i.id.equals(NETFLIX)?0xff170d17:i.id.equals(IDS[0])?0xff211520:0xff171926);
+    cc.drawBitmap(logo,null,new RectF(192-x,108-y,192+x,108+y),brush);
+   }else{
+    Bitmap icon=smallIcon(i.id);Drawable fallback=icons.get(i.id);
+    if(icon!=null||fallback!=null){
+     cc.save();Path mask=new Path();mask.addRoundRect(new RectF(138,26,246,134),22,22,Path.Direction.CW);cc.clipPath(mask);
+     if(icon!=null)cc.drawBitmap(icon,null,new Rect(138,26,246,134),brush);
+     else{fallback.setBounds(138,26,246,134);fallback.draw(cc);}
+     cc.restore();
+    }
+    brush.setTextAlign(Paint.Align.CENTER);brush.setTypeface(medium);brush.setTextSize(31);brush.setColor(0xffdedbee);
+    float width=brush.measureText(i.title);if(width>330)brush.setTextSize(31*330/width);
+    cc.drawText(i.title,192,icon==null&&fallback==null?120:183,brush);
+   }
+   cc.drawColor(0x20050814);cards.put(i.id,b);return b;
+  }
+  final Path brandMark=new Path();
   void nav(Canvas c){
    p.setStyle(Paint.Style.FILL);
-   Path v=new Path();v.moveTo(62,46);v.lineTo(70.4f,46);v.lineTo(80.2f,62.8f);v.lineTo(76,74.35f);v.close();
-   p.setColor(0xffeff6fd);c.drawPath(v,p);
-   v.reset();v.moveTo(76,74.35f);v.lineTo(88.6f,46);v.lineTo(97,46);v.lineTo(83,74.35f);v.close();
-   p.setColor(0xff67e4d8);c.drawPath(v,p);
-   text(c,"Viewport",108,69,28,0xffeff6fd,true,150);
-   text(c,"TV",116+p.measureText("Viewport"),69,28,0xff67e4d8,true,55);
+   c.save();c.translate(62,43);
+   Path mark=brandMark;mark.reset();
+   mark.moveTo(9,0);mark.lineTo(36,0);mark.lineTo(30,8);mark.lineTo(3,8);mark.close();
+   p.setColor(0xffdcccff);c.drawPath(mark,p);
+   mark.reset();mark.moveTo(6,12);mark.lineTo(28,12);mark.lineTo(22,20);mark.lineTo(0,20);mark.close();
+   p.setColor(0xffb294ff);c.drawPath(mark,p);
+   mark.reset();mark.moveTo(3,24);mark.lineTo(31,24);mark.lineTo(25,32);mark.lineTo(9,32);mark.close();
+   p.setColor(0xff815ff1);c.drawPath(mark,p);c.restore();
+   text(c,"Emberix",109,69,30,0xffe1def3,true,160);
+   text(c,"TV",117+p.measureText("Emberix"),69,30,highlight,true,60);
    for(int j=0;j<2;j++){
     int x=795+j*155;
-    if(tab==j&&row<0)box(c,x-18,35,137,51,27,0xff23414b);
-    text(c,j==0?"Главная":"Магазин",x,69,25,tab!=j?muted:row<0?0xff9bdce0:white,tab==j,122);
+    if(tab==j&&row<0)box(c,x-18,35,137,51,27,0xff362958);
+    text(c,j==0?"Главная":"Магазин",x,69,25,tab!=j?muted:row<0?0xffd1bfff:white,tab==j,122);
     if(tab==j&&row>=0)box(c,x+1,82,98,3,2,highlight);
    }
    text(c,android.text.format.DateFormat.format("HH:mm",System.currentTimeMillis()).toString(),1145,69,28,white,false,80);
   }
-  String wanted="";
+  volatile String wanted="";
   long fade;
   Bitmap previous;
+  boolean frameNetflix,previousNetflix;
   Runnable delayed;
   final java.util.concurrent.ExecutorService decoder=java.util.concurrent.Executors.newSingleThreadExecutor();
   void updateArt(Item i){
-   String target=IDS[0];
-   if(i!=null){
-    target=IDS[(i.id.hashCode()&0x7fffffff)%IDS.length];
-    for(String name:IDS)if(name.equals(i.id))target=name;
-   }
-   final String id=target;
+   final String id=i==null?"none":i.id;
    if(id.equals(wanted))return;
    wanted=id;
    if(delayed!=null)removeCallbacks(delayed);
    delayed=()->decoder.execute(()->{
-    BitmapFactory.Options opt=new BitmapFactory.Options();
-    opt.inPreferredConfig=Bitmap.Config.RGB_565;
-    Bitmap decoded=null;
-    try(InputStream in=getAssets().open(id+".jpg")){
-     decoded=BitmapFactory.decodeStream(in,null,opt);
-    }catch(Exception ignored){}
+    if(!id.equals(wanted))return;
+    Bitmap decoded=read("scene/"+id+".jpg",2600);
+    if(decoded==null)decoded=read("scene/"+id+".webp",2600);
     final Bitmap result=decoded;
     post(()->{
      if(!id.equals(wanted)||isDestroyed())return;
+     previousNetflix=frameNetflix;frameNetflix=NETFLIX.equals(id);
      previous=photo;photo=result;fade=SystemClock.uptimeMillis();
-     Log.i("ViewportTV","art "+id+" "+(photo==null?"fallback":"ready"));
+     Log.i("EmberixTV","art "+id+" "+(photo==null?"fallback":"ready"));
      invalidate();
     });
    });
-   postDelayed(delayed,180);
+   postDelayed(delayed,120);
   }
   void layer(Canvas c,Bitmap b,int alpha){
    if(b==null)return;
-   float height=720;
-   float left=0;
-   float top=0;
-   p.setAlpha(alpha);c.drawBitmap(b,null,new RectF(left,top,1280,top+height),p);p.setAlpha(255);
+   float w=b.getWidth(),h=b.getHeight(),aspect=16f/9;
+   float crop=Math.min(w,h*aspect),cropH=crop/aspect;
+   int x=Math.round((w-crop)*.54f),y=Math.round((h-cropH)*.40f);
+   if(b==photo?frameNetflix:previousNetflix){
+    crop=w*.71f;cropH=crop/aspect;x=0;y=(int)(h*.043f);
+   }
+   p.setAlpha(alpha);c.drawBitmap(b,new Rect(x,y,Math.min((int)w,x+Math.round(crop)),Math.min((int)h,y+Math.round(cropH))),new RectF(0,0,1280,720),p);p.setAlpha(255);
   }
   void backdrop(Canvas c){
    updateArt(tab==0?home[homeCol]:item(Math.max(0,row),col));
@@ -585,7 +619,8 @@ public class Main extends Activity {
     postInvalidateOnAnimation();
    }else previous=null;
    layer(c,photo,(int)(255*t));
-   shade(c,1280,0,new int[]{0xf0060810,0xde060810,0xb8060810,0x69060810,0x08060810},new float[]{0,.18f,.36f,.49f,.65f});
+   c.drawColor(0x47040815);
+   shade(c,1280,0,new int[]{0xf0060810,0xde060810,0xb8060810,0x69060810,0x18060810},new float[]{0,.18f,.36f,.49f,.65f});
    // Shade the navigation and the rail independently of the illuminated part of the poster.
    if(tab==0)shade(c,0,720,new int[]{0xe107090f,0xab07090f,0x0b07090f,0x0507090f,0x9d07090f,ink,ink},new float[]{0,.10f,.245f,.47f,.66f,.86f,1});
    else shade(c,0,720,new int[]{0xe107090f,0xab07090f,0x0b07090f,0x0907090f,0x8f07090f,0xf507090f},new float[]{0,.10f,.245f,.46f,.67f,.90f});
@@ -594,17 +629,17 @@ public class Main extends Activity {
    Item app=home[homeCol];
    backdrop(c);
    text(c,app.title,60,259,67,white,true,580);
-   text(c,subtitle(app),63,311,25,0xffc4ccd6,false,562);
-   box(c,63,353,173,54,28,0xff1d2b37);
+   text(c,subtitle(app),63,311,25,0xffb8bacb,false,562);
+   box(c,63,353,app.installed==null?209:173,54,27,0xff2b2441);
    p.setColor(highlight);Path play=new Path();play.moveTo(90,370);play.lineTo(90,390);play.lineTo(106,380);play.close();c.drawPath(play,p);
-   text(c,app.installed==null?"Google Play":"Открыть",116,388,23,white,true,114);
+   text(c,app.installed==null?"Google Play":"Открыть",116,388,23,white,true,app.installed==null?145:114);
    for(int k=first;k<first+5;k++)if(k!=col||row<0)tile(c,0,k,497);
    if(row==0)tile(c,0,col,497);
    if(first>0)chevron(c,29,-1);
    if(first+5<home.length)chevron(c,1251,1);
    if(home.length>5){
     float unit=170f/home.length;
-    box(c,555,659,170,4,2,0xff29303d);
+    box(c,555,659,170,4,2,0xff413857);
     box(c,555+unit*first,659,unit*5,4,2,highlight);
    }
   }
@@ -620,9 +655,9 @@ public class Main extends Activity {
    c.save();
    if(focus){
     float t=Math.min(1f,(SystemClock.uptimeMillis()-motion)/125f);
-    float z=1+.077f*t*(2-t);c.scale(z,z,x+w/2f,y+h/2f);
+    float z=1+.056f*t*(2-t);c.scale(z,z,x+w/2f,y+h/2f);
     if(t<1)postInvalidateOnAnimation();
-    for(int b=12;b>=6;b-=2)box(c,x-b,y-b,w+b*2,h+b*2,8+b,0x0c79cde5);
+    for(int b=12;b>=6;b-=2)box(c,x-b,y-b,w+b*2,h+b*2,8+b,0x129270ff);
     box(c,x-5,y-5,w+10,h+10,13,highlight);box(c,x-2,y-2,w+4,h+4,10,ink);
    }
    RectF rect=new RectF(x,y,x+w,y+h);
@@ -631,8 +666,8 @@ public class Main extends Activity {
     box(c,x,y,w,h,8,0xff252831);
     text(c,loading?"Загрузка…":online?"Обновить":"Подключить ПК",x+21,y+69,22,white,true,176);
    }else{
-    Bitmap b=card(i);p.setAlpha(255);c.drawBitmap(b,null,rect,p);c.drawColor(focus?0x0a050910:0x33050910);
-    if(i.update){p.setColor(0xff6dffce);c.drawCircle(x+w-15,y+15,7,p);}
+    Bitmap b=card(i);p.setAlpha(255);c.drawBitmap(b,null,rect,p);c.drawColor(focus?0x0a050910:0x38050910);
+    if(i.update){p.setColor(0xffc7adff);c.drawCircle(x+w-15,y+15,7,p);}
    }
    c.restore();
   }
@@ -641,13 +676,13 @@ public class Main extends Activity {
    int start=active;
    backdrop(c);
    Item i=item(active,col);
-   String status=loading?"Подключение к ПК…":online?"ПК подключён":"ПК недоступен   ·   Запустите Start.cmd";
-   p.setColor(loading?muted:online?highlight:0xffebba79);c.drawCircle(81,135,4,p);
-   text(c,status,95,142,19,muted,false,505);text(c,"Меню  ·  Поиск",94,177,18,highlight,true,300);
+   String status=loading?"Подключение к ПК…":online?"ПК подключён":token.isEmpty()?"Встроенный каталог":"ПК недоступен   ·   Запустите Start.cmd";
+   p.setColor(loading?muted:(online||token.isEmpty())?highlight:0xffb5aabe);c.drawCircle(81,135,4,p);
+   text(c,status,95,142,19,muted,false,505);text(c,"Меню  ·  Поиск",94,175,18,highlight,true,300);
    String title=i==null?(loading?"Подключение…":online?"Всё установлено":"Нет связи с ПК"):i.title;
    String detail=i==null?(loading?"":online?"Новых приложений и обновлений нет":"ОК для повторного подключения"):headings.get(active);
    if(i!=null&&i.data!=null)detail="С компьютера   ·   "+i.state+"   ·   "+(i.installed==null?i.version:i.installed.versionName)+(i.update?" → "+i.version:"");
-   text(c,title,76,308,76,0xffd2d7de,false,601);
+   text(c,title,76,308,76,0xffd6d4e4,false,601);
    text(c,detail,79,371,23,0xffbdc4cf,false,560);
    for(int r=start;r<Math.min(start+2,total);r++){
     int y=442+(r-start)*212;
