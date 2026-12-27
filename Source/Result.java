@@ -10,8 +10,8 @@ public class Result extends Activity {
   int s=getIntent().getIntExtra(PackageInstaller.EXTRA_STATUS,1);
   if(s==PackageInstaller.STATUS_PENDING_USER_ACTION){
    try{startActivity((Intent)getIntent().getParcelableExtra(Intent.EXTRA_INTENT));}
-   catch(Exception e){message("Установщик Android недоступен");}
-  }else message(s==0?"Приложение установлено":s==PackageInstaller.STATUS_FAILURE_BLOCKED?"Установка запрещена настройками Android":s==PackageInstaller.STATUS_FAILURE_ABORTED?"Установка отменена":"Android не установил пакет · код "+s);
+   catch(Exception e){message(getString(R.string.session));}
+  }else message(s==0?getString(R.string.success):s==PackageInstaller.STATUS_FAILURE_BLOCKED?getString(R.string.blocked):s==PackageInstaller.STATUS_FAILURE_ABORTED?getString(R.string.cancelled):getString(R.string.failed)+" · "+s);
   finish();
  }
  void message(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}

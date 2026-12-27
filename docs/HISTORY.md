@@ -44,9 +44,11 @@
 | [1.4](https://github.com/unrhndn/viewport-tv/releases/tag/v1.4) | [APK · 10.72 МБ](https://github.com/unrhndn/viewport-tv/releases/download/v1.4/Orbita-Archive-1.4.apk) | 51 карточка, прокрутка и фильтр установленных приложений. |
 | [1.4.1 · для Philips](https://github.com/unrhndn/viewport-tv/releases/tag/v1.4.1-archive) | [APK · 11.79 МБ](https://github.com/unrhndn/viewport-tv/releases/download/v1.4.1-archive/Orbita-Archive-1.4.1.apk) | 51 фон в HD и обновлённые плитки. Архивная подпись. |
 | [1.4.1 · Community](https://github.com/unrhndn/viewport-tv/releases/tag/v1.4.1) | [APK · 0.94 МБ](https://github.com/unrhndn/viewport-tv/releases/download/v1.4.1/Orbita-Community-1.4.1.apk) | Первая публичная Community с пятью сменными фонами. |
-| [**1.5.0 · Viewport TV**](https://github.com/unrhndn/viewport-tv/releases/tag/v1.5.0) | [APK · 0.94 МБ](https://github.com/unrhndn/viewport-tv/releases/download/v1.5.0/Viewport-TV-Community-1.5.0.apk) | **Viewport TV Community.** Новое название и значок, обновление поверх Community 1.4.1. |
+| [**1.5.0 · прежнее название**](https://github.com/unrhndn/viewport-tv/releases/tag/v1.5.0) | [APK · 0.94 МБ](https://github.com/unrhndn/viewport-tv/releases/download/v1.5.0/Viewport-TV-Community-1.5.0.apk) | Прежнее название — **Viewport TV Community**. Новый значок, обновление поверх Community 1.4.1. |
 | [1.6.0 · предварительная](https://github.com/unrhndn/viewport-tv/releases/tag/v1.6.0) | [APK](https://github.com/unrhndn/viewport-tv/releases/download/v1.6.0/Viewport-TV-Community-1.6.0.apk) | Android 5.0+, сенсорный каталог и 163 карточки. |
 | [**1.6.1 · Emberix TV**](https://github.com/unrhndn/viewport-tv/releases/tag/v1.6.1) | [APK · 83,7 МБ](https://github.com/unrhndn/viewport-tv/releases/download/v1.6.1/Emberix-TV-Community-1.6.1.apk) | Тёмные фоны для 163 карточек и новое оформление. |
+
+[Emberix TV 2.0.0](https://github.com/unrhndn/viewport-tv/releases/tag/v2.0.0) добавляет каталог по HTTPS, верхнее меню и две сборки с разным набором фонов.
 
 С версии 1.4.1 существуют две ветки. Для обновления **Community** используйте [текущий релиз](https://github.com/unrhndn/viewport-tv/releases/latest). Архивные APK «Орбиты» подписаны отдельным ключом. У двух вариантов 1.1 один и тот же номер в Android.
 

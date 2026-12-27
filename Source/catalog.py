@@ -145,7 +145,10 @@ if __name__=='__main__':
     if not all(f.is_file() for f in (java,bt/'aapt.exe',bt/'lib/apksigner.jar')):
         raise SystemExit('Укажите в pc.json папки инструментов этого ПК')
     try: connect()
-    except Exception as e: raise SystemExit('Проверьте подключение Android и модель в pc.json: '+str(e))
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+        raise SystemExit('Нет соединения ADB. Проверьте tv в pc.json, сеть и разрешение отладки на телевизоре.')
+    except (ValueError,OSError) as e:
+        raise SystemExit('Проверьте подключение Android и модель в pc.json. '+str(e))
     library=index()
     print('Записей в библиотеке:',len(library[0]))
     if '--check' not in __import__('sys').argv:

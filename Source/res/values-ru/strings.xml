@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">Emberix TV</string>
+    <string name="home">Главная</string>
+    <string name="catalog">Каталог</string>
+    <string name="pc">С компьютера</string>
+    <string name="installed">Установленные</string>
+    <string name="settings">Настройки</string>
+    <string name="search">Поиск</string>
+    <string name="refresh">Обновить каталог</string>
+    <string name="source">Адрес HTTPS-каталога</string>
+    <string name="reset">Вернуть официальный каталог</string>
+    <string name="clear">Очистить кеш изображений</string>
+    <string name="cleared">Кеш изображений очищен</string>
+    <string name="custom">Внешний каталог</string>
+    <string name="official">Emberix TV • Свободные приложения</string>
+    <string name="url_hint">Укажите HTTPS-ссылку только от доверенного издателя. Он определяет состав каталога и источники APK.</string>
+    <string name="invalid">Введите корректный адрес HTTPS</string>
+    <string name="save">Сохранить</string>
+    <string name="open">Открыть</string>
+    <string name="store">Google Play</string>
+    <string name="web">Открыть YouTube в браузере</string>
+    <string name="publisher">Сайт издателя</string>
+    <string name="pair">Подключить каталог с ПК?</string>
+    <string name="pair_hint">Подтвердите только если вы запустили Start.cmd на своём компьютере.</string>
+    <string name="connect">Подключить</string>
+    <string name="loading">Подключение…</string>
+    <string name="offline">Нет связи с ПК. Проверьте Start.cmd и ADB.</string>
+    <string name="setup">Для этой вкладки запустите Start.cmd на сопряжённом ПК.</string>
+    <string name="connected">ПК подключён</string>
+    <string name="network">Каталог недоступен. Проверьте сеть или адрес.</string>
+    <string name="bad_json">Неверный формат каталога</string>
+    <string name="tls">Ошибка HTTPS. Проверьте дату и сертификат.</string>
+    <string name="empty">Нет подходящих приложений</string>
+    <string name="empty_find">Совпадений нет</string>
+    <string name="okrefresh">ОК для обновления</string>
+    <string name="warning">Используйте только доверенные файлы. Установку подтверждает пользователь в Android.</string>
+    <string name="failed">Загрузка не удалась. Проверьте сеть и свободное место.</string>
+    <string name="verifyfail">APK несовместим или не прошёл проверку</string>
+    <string name="signature">Подпись установленного приложения отличается</string>
+    <string name="blocked">Установка запрещена настройками Android</string>
+    <string name="cancelled">Отменено</string>
+    <string name="success">Приложение установлено</string>
+    <string name="unable">Не удалось открыть приложение или ссылку</string>
+    <string name="install">Установить</string>
+    <string name="update">Обновить</string>
+    <string name="verify">Проверить загрузку</string>
+    <string name="verified">Загрузка проверена без установки.</string>
+    <string name="download">Загрузить</string>
+    <string name="low">Недостаточно места</string>
+    <string name="nolean">Нет точки запуска Android TV</string>
+    <string name="pc_apps">Библиотека ПК</string>
+    <string name="all">Все приложения</string>
+    <string name="menu_tip">Меню • Разделы    Поиск • Найти</string>
+    <string name="installed_tip">Приложения с запуском на устройстве</string>
+    <string name="settings_tip">Источники и память устройства</string>
+    <string name="browse">Выбор приложений</string>
+    <string name="unavailable">Действие недоступно</string>
+    <string name="unknown">Не установлено</string>
+    <string name="settings_offline">Встроенные фоны</string>
+    <string name="settings_online">Онлайн-фоны • кеш 36 МиБ</string>
+    <string name="link_hint">ОК для настроек</string>
+    <string name="session">Установщик Android недоступен</string>
+    <string name="connect_help">Запустите Start.cmd на Windows, проверьте ADB и повторите попытку.</string>
+    <string name="status_pc">ПК необязателен</string>
+    <string name="copyright">Соблюдайте лицензии приложений.</string>
+    <string-array name="groups">
+        <item>Мировое кино</item>
+        <item>Кино и сериалы</item>
+        <item>Онлайн-кинотеатры</item>
+        <item>Кино и эфир</item>
+        <item>Телеканалы</item>
+        <item>Спорт и стримы</item>
+        <item>Шоу и музыка</item>
+        <item>Плееры и медиатеки</item>
+        <item>Видео и трансляции</item>
+        <item>Инструменты</item>
+        <item>Видео и эфир</item>
+        <item>Видео и эфир</item>
+        <item>Музыка и радио</item>
+        <item>Музыка и радио</item>
+        <item>Музыка и радио</item>
+        <item>Плееры и медиасерверы</item>
+        <item>Плееры и медиасерверы</item>
+        <item>Браузеры</item>
+        <item>Браузеры</item>
+        <item>Файлы и облако</item>
+        <item>Файлы и облако</item>
+        <item>Файлы и облако</item>
+        <item>Связь</item>
+        <item>Связь</item>
+        <item>Связь</item>
+        <item>Книги и обучение</item>
+        <item>Книги и обучение</item>
+        <item>Карты и поездки</item>
+        <item>Карты и поездки</item>
+        <item>Фото и творчество</item>
+        <item>Фото и творчество</item>
+        <item>Работа и заметки</item>
+        <item>Работа и заметки</item>
+        <item>Работа и заметки</item>
+        <item>Система</item>
+        <item>Система</item>
+        <item>Игры</item>
+        <item>Игры</item>
+    </string-array>
+    <string name="clear_error">Не удалось очистить кеш изображений</string>
+</resources>

@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">Emberix TV</string>
+    <string name="home">Home</string>
+    <string name="catalog">Catalog</string>
+    <string name="pc">From PC</string>
+    <string name="installed">Installed</string>
+    <string name="settings">Settings</string>
+    <string name="search">Search</string>
+    <string name="refresh">Refresh catalog</string>
+    <string name="source">HTTPS catalog address</string>
+    <string name="reset">Use the official catalog</string>
+    <string name="clear">Clear image cache</string>
+    <string name="cleared">Image cache cleared</string>
+    <string name="custom">External catalog</string>
+    <string name="official">Emberix TV • Open source</string>
+    <string name="url_hint">Enter an HTTPS URL from a publisher you trust. APK files are supplied by that publisher.</string>
+    <string name="invalid">Enter a valid HTTPS address</string>
+    <string name="save">Save</string>
+    <string name="open">Open</string>
+    <string name="store">Google Play</string>
+    <string name="web">Open YouTube in browser</string>
+    <string name="publisher">Publisher website</string>
+    <string name="pair">Connect to your PC library?</string>
+    <string name="pair_hint">Only confirm if you started Start.cmd on your computer.</string>
+    <string name="connect">Connect</string>
+    <string name="loading">Connecting…</string>
+    <string name="offline">No PC connection. Check Start.cmd and ADB.</string>
+    <string name="setup">Run Start.cmd on a paired PC to use this tab.</string>
+    <string name="connected">PC connected</string>
+    <string name="network">No catalog connection. Check the network or URL.</string>
+    <string name="bad_json">Unsupported catalog format</string>
+    <string name="tls">Secure connection failed. Check date and certificate.</string>
+    <string name="empty">No compatible apps</string>
+    <string name="empty_find">No matches</string>
+    <string name="okrefresh">OK to refresh</string>
+    <string name="warning">Use only files you trust. Android will request installation approval.</string>
+    <string name="failed">Download failed. Check the network and free storage.</string>
+    <string name="verifyfail">Incompatible APK or failed integrity check</string>
+    <string name="signature">The installed app has a different signer</string>
+    <string name="blocked">Installation blocked by Android</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="success">Application installed</string>
+    <string name="unable">Could not open this app or link</string>
+    <string name="install">Install</string>
+    <string name="update">Update</string>
+    <string name="verify">Verify download</string>
+    <string name="verified">Download verified. No installation performed.</string>
+    <string name="download">Download</string>
+    <string name="low">Not enough storage</string>
+    <string name="nolean">No Android TV launcher activity</string>
+    <string name="pc_apps">PC library</string>
+    <string name="all">All apps</string>
+    <string name="menu_tip">Menu • Navigation    Search • Find</string>
+    <string name="installed_tip">Apps with a launcher on this device</string>
+    <string name="settings_tip">Manage sources and local storage</string>
+    <string name="browse">Browse apps</string>
+    <string name="unavailable">This action is unavailable</string>
+    <string name="unknown">Not installed</string>
+    <string name="settings_offline">Offline artwork</string>
+    <string name="settings_online">Online artwork • 36 MiB cache</string>
+    <string name="link_hint">Press OK to open settings</string>
+    <string name="session">Android installer is unavailable</string>
+    <string name="connect_help">Launch Start.cmd on Windows, check ADB, then retry.</string>
+    <string name="status_pc">PC is optional</string>
+    <string name="copyright">Use licensed software only.</string>
+    <string-array name="groups">
+        <item>World cinema</item>
+        <item>Movies and series</item>
+        <item>Streaming services</item>
+        <item>Movies and live TV</item>
+        <item>TV channels</item>
+        <item>Sports and streaming</item>
+        <item>Shows and music</item>
+        <item>Players and libraries</item>
+        <item>Video and casting</item>
+        <item>Tools</item>
+        <item>Video and TV</item>
+        <item>Video and TV</item>
+        <item>Music and radio</item>
+        <item>Music and radio</item>
+        <item>Music and radio</item>
+        <item>Players and servers</item>
+        <item>Players and servers</item>
+        <item>Browsers</item>
+        <item>Browsers</item>
+        <item>Files and cloud</item>
+        <item>Files and cloud</item>
+        <item>Files and cloud</item>
+        <item>Communication</item>
+        <item>Communication</item>
+        <item>Communication</item>
+        <item>Reading and learning</item>
+        <item>Reading and learning</item>
+        <item>Maps and travel</item>
+        <item>Maps and travel</item>
+        <item>Photos and creativity</item>
+        <item>Photos and creativity</item>
+        <item>Work and notes</item>
+        <item>Work and notes</item>
+        <item>Work and notes</item>
+        <item>System</item>
+        <item>System</item>
+        <item>Games</item>
+        <item>Games</item>
+    </string-array>
+    <string name="clear_error">Could not clear the image cache</string>
+</resources>

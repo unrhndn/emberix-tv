@@ -1,0 +1,12 @@
+com.ctcmediagroup.ctc
+com.gsgroup.tricoloronline
+com.vgtrk.smotrim
+gpm.tnt_premier
+ru.ivi.client
+ru.kinopoisk.tv
+ru.more.play
+ru.mts.mtstv
+ru.rt.video.app.tv
+ru.start.androidmobile
+tv.lfstrm.smotreshka
+tv.limehd.stb
