@@ -1,6 +1,6 @@
 # HTTPS-каталог Emberix TV 2.0
 
-[Официальный JSON](https://unrhndn.github.io/viewport-tv/catalog.json) · [Пример в репозитории](catalog.json) · [Как пользоваться](../README.md)
+[Официальный JSON](https://unrhndn.github.io/emberix-tv/catalog.json) · [Пример в репозитории](catalog.json) · [Как пользоваться](../README.md)
 
 Разместите файл UTF-8 по доступному с телевизора адресу HTTPS. В Emberix TV выберите **Настройки → Адрес HTTPS-каталога**. Каждый вход в каталог заново запрашивает JSON. Для возврата к списку проекта выберите **Вернуть официальный каталог**. Чтобы изменить официальный список, достаточно обновить `docs/catalog.json` и опубликовать GitHub Pages.
 

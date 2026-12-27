@@ -105,6 +105,12 @@ public class Main extends Activity {
  protected void onCreate(Bundle state){
   super.onCreate(state);
   prefs=getPreferences(0);pm=getPackageManager();
+  // Only migrate explicitly saved official links. Preserve third-party catalogs.
+  String previous=prefs.getString("catalog2","");
+  if("https://unrhndn.github.io/viewport-tv/catalog.json".equals(previous)||
+     "https://raw.githubusercontent.com/unrhndn/viewport-tv/main/docs/catalog.json".equals(previous)){
+   prefs.edit().remove("catalog2").apply();
+  }
   tv=pm.hasSystemFeature("android.software.leanback")||pm.hasSystemFeature("android.hardware.type.television")||
     (getResources().getConfiguration().uiMode&15)==4;
   net=new Transport(this,prefs.getString("pair",""));art=new Artwork(this,net);
@@ -599,7 +605,7 @@ public class Main extends Activity {
    try{url=Transport.url(url).getHost();}catch(Exception ignored){}
    text(c,url,662,304,23,white,false,530);
    text(c,t(offlineArt?R.string.settings_offline:R.string.settings_online),662,383,22,muted,false,520);
-   text(c,"Emberix TV 2.0.0   ·   API "+Build.VERSION.SDK_INT,662,432,22,muted,false,520);
+   text(c,"Emberix TV 2.0.1   ·   API "+Build.VERSION.SDK_INT,662,432,22,muted,false,520);
    text(c,t(R.string.copyright),662,490,20,muted,false,520);
   }
   void drawRow(Canvas c,int start,int y){

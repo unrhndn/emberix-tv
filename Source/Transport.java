@@ -10,7 +10,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 final class Transport {
- static final String DEFAULT="https://unrhndn.github.io/viewport-tv/catalog.json";
+ static final String DEFAULT="https://unrhndn.github.io/emberix-tv/catalog.json";
  private final Context ctx;
  private volatile SSLSocketFactory sockets;
  volatile String token;

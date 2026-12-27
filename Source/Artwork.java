@@ -10,7 +10,7 @@ import java.util.concurrent.*;
 final class Artwork {
  static final int MB=1048576, LIMIT=36*MB, MAX=4*MB;
  private static final Object lock=new Object();
- private static final String ROOT="https://raw.githubusercontent.com/unrhndn/viewport-tv/v1.6.1/Source/assets/";
+ private static final String ROOT="https://raw.githubusercontent.com/unrhndn/emberix-tv/v1.6.1/Source/assets/";
  final ThreadPoolExecutor worker=new ThreadPoolExecutor(1,1,0L,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<Runnable>(1),new ThreadPoolExecutor.DiscardOldestPolicy());
  private final Context ctx;
  final Transport net;

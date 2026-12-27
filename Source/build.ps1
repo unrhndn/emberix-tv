@@ -18,7 +18,7 @@ try{
  $assetDir=Join-Path $build "assets-$mode"
  New-Item $assetDir -ItemType Directory | Out-Null
  Get-ChildItem assets | Where-Object {$mode -eq 'offline' -or $_.Name -ne 'scene'} | Copy-Item -Destination $assetDir -Recurse
- $dest=Join-Path (Split-Path $PSScriptRoot) "Emberix-TV-Community-2.0.0-$mode.apk"
+ $dest=Join-Path (Split-Path $PSScriptRoot) "Emberix-TV-Community-2.0.1-$mode.apk"
  Invoke-BuildStep "$Tools\aapt.exe" package -f -M AndroidManifest.xml -S res -A $assetDir -I $AndroidJar -J $build -F "$build\app.apk"
  if(!(Test-Path "$build\dex\classes.dex")){
  Invoke-BuildStep "$Jdk\bin\javac.exe" -encoding UTF-8 --release 8 -classpath $AndroidJar -d "$build\classes" Main.java Result.java Artwork.java Transport.java Catalog.java "$build\R.java"
